@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#020a06">
+    <meta name="description" content="Die neue Homepage von JR99 HACKER.">
+    <title>JR99 HACKER — neue Homepage</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Courier New", Courier, monospace;
+        background: #020a06;
+        color: #b8ffc8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at center, rgb(0 42 17 / 30%), transparent 62%),
+          #020a06;
+      }
+
+      #matrix {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.72;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .welcome {
+        width: min(100%, 760px);
+        padding: clamp(28px, 7vw, 64px) clamp(20px, 6vw, 56px);
+        overflow: hidden;
+        border: 1px solid rgb(89 255 135 / 38%);
+        border-radius: 12px;
+        background: rgb(1 12 6 / 82%);
+        box-shadow:
+          0 0 22px rgb(0 255 65 / 13%),
+          inset 0 0 28px rgb(0 255 65 / 5%);
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: #62ff85;
+        font-size: 0.8rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #e0ffe6;
+        font-size: clamp(1.7rem, 5.5vw, 3.2rem);
+        line-height: 1.25;
+        text-shadow: 0 0 12px rgb(61 255 113 / 65%);
+      }
+
+      .message-window {
+        position: relative;
+        height: clamp(130px, 24vh, 190px);
+        margin: 30px auto 0;
+        overflow: hidden;
+        border-top: 1px solid rgb(89 255 135 / 22%);
+        border-bottom: 1px solid rgb(89 255 135 / 22%);
+        mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+      }
+
+      .message-stream {
+        display: grid;
+        gap: 20px;
+        padding: 10px 0;
+        animation: fall 12s linear infinite;
+      }
+
+      .message-stream p {
+        margin: 0;
+        color: #75ff91;
+        font-size: clamp(0.9rem, 2.8vw, 1.15rem);
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+        text-shadow: 0 0 9px rgb(0 255 65 / 55%);
+      }
+
+      @keyframes fall {
+        from { transform: translateY(-50%); }
+        to { transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .message-stream {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="matrix" aria-hidden="true"></canvas>
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <p class="eyebrow">Verbindung hergestellt</p>
+        <h1 id="welcome-title">JR99 HACKER</h1>
+        <div class="message-window" aria-label="Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!">
+          <div class="message-stream" aria-hidden="true">
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+            <p>Hallo Leute hier kommt meine neue Homepage hin von JR99 HACKER !!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const canvas = document.querySelector("#matrix");
+      const context = canvas.getContext("2d");
+      const characters = "アイウエオカキクケコサシスセソタチツテトナニヌネノ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const fontSize = 16;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let columns = [];
+      let width = 0;
+      let height = 0;
+      let frame;
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * ratio);
+        canvas.height = Math.floor(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        columns = Array.from({ length: Math.ceil(width / fontSize) }, () =>
+          Math.random() * (height / fontSize)
+        );
+        context.fillStyle = "#020a06";
+        context.fillRect(0, 0, width, height);
+      }
+
+      function draw() {
+        context.fillStyle = "rgb(2 10 6 / 9%)";
+        context.fillRect(0, 0, width, height);
+        context.font = `${fontSize}px "Courier New", monospace`;
+
+        columns.forEach((y, index) => {
+          const character = characters[Math.floor(Math.random() * characters.length)];
+          context.fillStyle = Math.random() > 0.975 ? "#d9ffe1" : "#20d94b";
+          context.fillText(character, index * fontSize, y * fontSize);
+          if (y * fontSize > height && Math.random() > 0.975) {
+            columns[index] = 0;
+          } else {
+            columns[index] += 1;
+          }
+        });
+
+        if (!reducedMotion) {
+          frame = window.requestAnimationFrame(draw);
+        }
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", () => {
+        resize();
+        if (reducedMotion) {
+          draw();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          window.cancelAnimationFrame(frame);
+        } else {
+          draw();
+        }
+      });
+    </script>
+  </body>
+</html>
+
